@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Réception de chantier · sous-traitant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f2ee;--card:#fff;--ink:#0f2f2b;--mute:#5f6f6c;--line:#d9dedc;--teal:#1fb9a6;--tealD:#128576;--accent:#ff6b4a;--chip:#eef8f6;--warn:#c4391d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+header.top{background:var(--teal);color:#06231f;padding:18px max(4vw,16px) 16px}
+.top .row{max-width:860px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:end}
+.top h1{margin:0;font:700 clamp(26px,5vw,36px)/1.05 "Barlow Semi Condensed",sans-serif}
+.top h1 span{color:#fff}.top p{margin:2px 0 0;font-size:14px}
+.top .t2{font:700 clamp(18px,3.4vw,24px)/1.1 "Barlow Semi Condensed",sans-serif;color:#fff}@media(min-width:560px){.top .t2{text-align:right}}
+.top .t2 span{font:500 14px Barlow;color:#06231f}
+main{max-width:860px;margin:auto;padding:0 max(3vw,12px)}
+.intro{margin:16px 0 0;padding:12px 16px;background:var(--chip);border:1px solid var(--teal);border-radius:10px;font-size:15px}
+.intro b{color:var(--tealD)}
+section{background:var(--card);margin:16px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+section>h2{margin:0;background:var(--teal);color:#fff;font:700 17px/1.2 "Barlow Semi Condensed",sans-serif;padding:10px 16px;letter-spacing:.02em}
+section>h2 small{font-weight:600;opacity:.9}
+.in{padding:14px 16px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px 14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.mt{margin-top:12px}
+label.f{display:block;font-size:13px;color:var(--mute);font-weight:600}
+label.f i{font-style:normal;color:var(--warn)}
+input[type=text],input[type=tel],input[type=date],input[type=time],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 10px;margin-top:3px;min-height:44px}
+textarea{min-height:100px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.pre{background:var(--chip)}
+.sub{font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 6px}.sub:first-child{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.ck{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;user-select:none;background:var(--card);flex:1 1 200px}
+.ck input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin:0}
+.ck:has(input:checked){background:var(--chip);border-color:var(--teal);font-weight:600}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 10px}.q>span{flex:1 1 220px;font-weight:600}.q .ck{flex:0 1 110px}
+.rec .ck{flex:1 1 180px;font-weight:600}
+.rec .ck.ko:has(input:checked){background:#fdece8;border-color:var(--warn)}
+.rsv{display:grid;gap:10px;margin-top:10px}
+.rsv .it{display:grid;grid-template-columns:minmax(0,1fr) 110px 44px;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fbfbfa}
+.rsv .it .w{grid-column:1/-1}
+@media(max-width:520px){.rsv .it{grid-template-columns:minmax(0,1fr) 110px 44px}}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:10px}
+.ph figure{margin:0;position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:#eee}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;background:#0f2f2bcc;color:#fff;font-size:11px;padding:2px 6px}
+.ph button{position:absolute;top:4px;right:4px;min-height:32px;width:32px;padding:0;border-radius:50%;background:#fff;font-size:18px;line-height:1}
+.pbar{display:flex;gap:8px;flex-wrap:wrap}
+.pbar label{display:inline-flex;align-items:center;justify-content:center;font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+.pbar label.g{background:var(--card);color:var(--ink);border-color:var(--line)}
+.pbar input{position:absolute;width:1px;height:1px;opacity:0}
+.cnt{font-size:13px;color:var(--mute);margin:6px 0 0}
+.clauses{margin:0;padding-left:20px;font-size:15px}.clauses li{margin:0 0 6px}
+.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.sig p{margin:0 0 6px;font-weight:700;font-size:15px}.sig p span{font-weight:500;color:var(--mute)}
+canvas.pad{width:100%;height:180px;border:1.5px dashed var(--teal);border-radius:8px;background:#fff;touch-action:none;display:block}
+.sig .bt{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button.tl{background:var(--teal);border-color:var(--teal);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom));z-index:5}
+.dock .row{max-width:860px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dock .sum{flex:1 1 140px;font-size:13px;color:var(--mute)}
+.dock .sum b{display:block;color:var(--ink);font-size:15px}
+.dock button.pri{flex:1 1 220px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;z-index:9}
+.toast.on{opacity:1}
+.miss{outline:2px solid var(--warn)!important}
+dialog{border:0;border-radius:12px;padding:0;max-width:min(92vw,460px);color:var(--ink)}
+dialog::backdrop{background:#0f2f2b99}
+dialog h3{margin:0;background:var(--teal);color:#fff;font:700 18px "Barlow Semi Condensed",sans-serif;padding:12px 16px}
+dialog .in p{margin:0 0 12px}
+dialog .bt{display:grid;gap:8px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="row">
+  <div><h1>Thib<span>'eau</span> dépannage</h1><p>Spécialiste en recherche de fuite, plombier diplômé</p></div>
+  <div class="t2">RÉCEPTION DE CHANTIER<br><span>Travaux sous-traités</span></div>
+</div></header>
+<main>
+<p class="intro">Remplis la fiche sur place, prends les photos <b>avant</b> et <b>après</b>, fais signer le client puis appuie sur <b>Envoyer la fiche</b> : le PDF part par WhatsApp ou par mail. Tes infos d'entreprise sont mémorisées sur ton téléphone pour la prochaine fois.</p>
+
+<form id="F" autocomplete="off">
+<section><h2>Chantier <small>· pré-rempli par Thib'eau dépannage</small></h2><div class="in">
+  <div class="grid">
+    <label class="f">Référence<input type="text" name="ref"></label>
+    <label class="f">Date d'intervention<input type="date" name="date"></label>
+    <label class="f">Heure arrivée<input type="time" name="hArr"></label>
+    <label class="f">Heure départ<input type="time" name="hDep"></label>
+  </div>
+  <div class="grid g2 mt">
+    <label class="f">Nom du client <i>*</i><input type="text" name="nom"></label>
+    <label class="f">Prénom<input type="text" name="prenom"></label>
+  </div>
+  <div class="grid mt"><label class="f">Adresse du chantier<input type="text" name="adresse"></label></div>
+  <div class="grid mt" style="grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)">
+    <label class="f">Code postal<input type="text" name="cp" inputmode="numeric"></label>
+    <label class="f">Ville<input type="text" name="ville"></label>
+  </div>
+  <div class="grid g2 mt">
+    <label class="f">Téléphone du client<input type="tel" name="tel"></label>
+    <label class="f">Devis / bon de commande<input type="text" name="devis"></label>
+  </div>
+</div></section>
+
+<section><h2>Sous-traitant <small>· mémorisé sur ce téléphone</small></h2><div class="in">
+  <div class="grid g2">
+    <label class="f">Raison sociale <i>*</i><input type="text" name="stSoc"></label>
+    <label class="f">Nom de l'intervenant<input type="text" name="stNom"></label>
+    <label class="f">SIRET<input type="text" name="stSiret" inputmode="numeric"></label>
+    <label class="f">Téléphone<input type="tel" name="stTel"></label>
+  </div>
+  <p class="sub">Assurances</p>
+  <div class="grid g2">
+    <label class="f">Assureur décennale<input type="text" name="decAss"></label>
+    <label class="f">N° de police décennale<input type="text" name="decNum"></label>
+    <label class="f">Valable jusqu'au<input type="date" name="decVal"></label>
+    <label class="f">Assureur RC pro (si différent)<input type="text" name="rcAss"></label>
+    <label class="f">N° de police RC pro<input type="text" name="rcNum"></label>
+    <label class="f">Valable jusqu'au<input type="date" name="rcVal"></label>
+  </div>
+</div></section>
+
+<section><h2>Travaux</h2><div class="in">
+  <label class="f">Travaux prévus (commandés par Thib'eau dépannage)<textarea name="prevu" placeholder="Ce qui était prévu au devis ou au bon de commande"></textarea></label>
+  <label class="f mt">Travaux réellement réalisés <i>*</i><textarea name="fait" placeholder="Décris précisément ce qui a été fait, où, et comment"></textarea></label>
+  <label class="f mt">Matériaux posés (marque, référence, quantité)<textarea name="mat" style="min-height:80px" placeholder="Ex. 2 m de PER Ø16 Comap, 1 raccord à sertir…"></textarea></label>
+  <p class="sub">Travaux supplémentaires (non prévus)</p>
+  <div class="opts">
+    <label class="ck"><input type="radio" name="sup" value="non">Aucun</label>
+    <label class="ck"><input type="radio" name="sup" value="oui">Oui, il y en a eu</label>
+  </div>
+  <div id="supW" hidden>
+    <label class="f mt">Description des travaux supplémentaires<textarea name="supTxt" style="min-height:80px"></textarea></label>
+    <label class="f mt">Validés par écrit par (nom, date, moyen : SMS, mail…)<input type="text" name="supVal" placeholder="Ex. Thibaud, SMS du 16/12 à 10 h 20"></label>
+    <p class="cnt">Sans validation écrite de Thib'eau dépannage, les travaux supplémentaires ne seront ni dus ni payés.</p>
+  </div>
+</div></section>
+
+<section><h2>Photos <small>· datées automatiquement</small></h2><div class="in">
+  <p class="sub">Avant travaux</p>
+  <div class="pbar">
+    <label>Prendre une photo<input type="file" accept="image/*" capture="environment" data-kind="avant"></label>
+    <label class="g">Depuis la galerie<input type="file" accept="image/*" multiple data-kind="avant"></label>
+  </div>
+  <div class="ph" id="ph-avant"></div>
+  <p class="sub" style="margin-top:18px">Après travaux</p>
+  <div class="pbar">
+    <label>Prendre une photo<input type="file" accept="image/*" capture="environment" data-kind="apres"></label>
+    <label class="g">Depuis la galerie<input type="file" accept="image/*" multiple data-kind="apres"></label>
+  </div>
+  <div class="ph" id="ph-apres"></div>
+  <p class="cnt" id="phCnt"></p>
+</div></section>
+
+<section><h2>Réception des travaux</h2><div class="in">
+  <div class="opts rec">
+    <label class="ck"><input type="radio" name="rec" value="sans">Sans réserve</label>
+    <label class="ck"><input type="radio" name="rec" value="avec">Avec réserves</label>
+    <label class="ck ko"><input type="radio" name="rec" value="refus">Refusée</label>
+  </div>
+  <div id="rsvW" hidden>
+    <p class="sub">Réserves : défaut constaté, endroit, délai pour la lever</p>
+    <div class="rsv" id="rsv"></div>
+    <button type="button" class="tl mt" id="addR">+ Ajouter une réserve</button>
+  </div>
+  <label class="f mt" id="refW" hidden>Motif du refus<textarea name="refus" style="min-height:80px"></textarea></label>
+  <p class="sub">État du chantier en partant</p>
+  <div class="q"><span>Chantier propre</span>
+    <label class="ck"><input type="radio" name="propre" value="oui">Oui</label>
+    <label class="ck"><input type="radio" name="propre" value="non">Non</label></div>
+  <div class="q"><span>Déchets évacués</span>
+    <label class="ck"><input type="radio" name="dechets" value="oui">Oui</label>
+    <label class="ck"><input type="radio" name="dechets" value="non">Non</label></div>
+  <div class="q"><span>Installation remise en eau et testée</span>
+    <label class="ck"><input type="radio" name="eau" value="oui">Oui</label>
+    <label class="ck"><input type="radio" name="eau" value="non">Non</label>
+    <label class="ck"><input type="radio" name="eau" value="na">Sans objet</label></div>
+  <label class="f mt">Observations<textarea name="obs" style="min-height:80px" placeholder="Remarques du sous-traitant ou du client"></textarea></label>
+</div></section>
+
+<section><h2>Conditions</h2><div class="in">
+  <ol class="clauses" id="clauses"></ol>
+  <label class="ck mt"><input type="checkbox" name="lu"><span>Le sous-traitant a lu et accepte ces conditions <i style="font-style:normal;color:var(--warn)">*</i></span></label>
+</div></section>
+
+<section><h2>Signatures</h2><div class="in sigs">
+  <div class="sig"><p>Sous-traitant <span>· « Lu et approuvé »</span></p>
+    <canvas class="pad" id="sigS"></canvas>
+    <div class="bt"><button type="button" data-clear="sigS">Effacer</button></div></div>
+  <div class="sig"><p>Client <span>· atteste du passage et de l'état des lieux</span></p>
+    <label class="f" style="margin-bottom:6px">Nom du signataire<input type="text" name="cliSig" placeholder="Si différent du client"></label>
+    <canvas class="pad" id="sigC"></canvas>
+    <div class="bt"><button type="button" data-clear="sigC">Effacer</button></div></div>
+</div></section>
+</form>
+<p class="cnt" style="text-align:center">La réception définitive est prononcée par Thib'eau dépannage après examen de cette fiche et des photos.</p>
+<p style="text-align:center"><button type="button" id="bReset">Vider la fiche (garder mes infos)</button></p>
+</main>
+
+<div class="dock"><div class="row">
+  <div class="sum"><b id="dCli">Client</b><span id="dPh">0 photo</span></div>
+  <button type="button" class="pri" id="bSend">Envoyer la fiche (PDF)</button>
+</div></div>
+
+<dialog id="dlg"><h3 id="dlgT">Fiche prête</h3><div class="in"><p id="dlgP"></p><div class="bt" id="dlgB"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+{
+const CLAUSES=[
+ "Le sous-traitant reste seul responsable de la bonne exécution de ses travaux, du respect des règles de l'art et des dommages causés au client, au bâtiment ou aux tiers pendant son intervention.",
+ "Le sous-traitant certifie être à jour de ses assurances responsabilité civile professionnelle et décennale couvrant les travaux réalisés, et s'engage à en fournir les attestations sur demande.",
+ "La signature de cette fiche ne vaut pas renonciation aux recours pour les vices cachés ou les désordres apparus après l'intervention.",
+ "Les réserves doivent être levées dans le délai indiqué pour chacune. À défaut, Thib'eau dépannage pourra les faire reprendre par une autre entreprise aux frais du sous-traitant, après simple mise en demeure restée sans effet.",
+ "Le paiement du sous-traitant est conditionné à la remise de cette fiche signée et à la levée des réserves. Une retenue de garantie de 5 % peut être appliquée jusqu'à la levée complète des réserves.",
+ "Aucun travail supplémentaire n'est dû sans accord écrit préalable de Thib'eau dépannage.",
+ "Le sous-traitant s'interdit de facturer ou de proposer directement ses services au client de Thib'eau dépannage pour ce chantier.",
+ "La réception définitive des travaux est prononcée par Thib'eau dépannage après examen de la présente fiche et des photos."
+];
+const PRE=["ref","nom","prenom","adresse","cp","ville","tel","date","hArr","devis","prevu"];
+const ST=["stSoc","stNom","stSiret","stTel","decAss","decNum","decVal","rcAss","rcNum","rcVal"];
+const KEY="rc-draft",KST="rc-st";
+const $=s=>document.querySelector(s),F=$("#F");
+const pad2=n=>String(n).padStart(2,"0");
+const fr=s=>s?s.split("-").reverse().join("/"):"";
+const now=()=>{const d=new Date();return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)+"/"+d.getFullYear()+" "+pad2(d.getHours())+":"+pad2(d.getMinutes())};
+const stamp=t=>{const d=new Date(t);return pad2(d.getDate())+"/"+pad2(d.getMonth()+1)+"/"+d.getFullYear()+" "+pad2(d.getHours())+"h"+pad2(d.getMinutes())};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),3000)}
+$("#clauses").innerHTML=CLAUSES.map(c=>"<li></li>").join("");[...$("#clauses").children].forEach((li,i)=>li.textContent=CLAUSES[i]);
+
+/* ---------- réserves ---------- */
+let reserves=[];
+function renderR(){const box=$("#rsv");box.innerHTML="";
+  reserves.forEach((r,i)=>{const d=document.createElement("div");d.className="it";
+    d.innerHTML='<label class="f w">Défaut constaté<input type="text" data-k="def"></label><label class="f">Endroit<input type="text" data-k="lieu"></label><label class="f">Délai (jours)<input type="number" min="1" inputmode="numeric" data-k="delai"></label><button type="button" aria-label="Supprimer la réserve">×</button>';
+    d.querySelectorAll("input").forEach(inp=>{inp.value=r[inp.dataset.k]||"";inp.addEventListener("input",()=>{r[inp.dataset.k]=inp.value;save()})});
+    d.querySelector("button").addEventListener("click",()=>{reserves.splice(i,1);renderR();save()});
+    box.append(d)})}
+$("#addR").addEventListener("click",()=>{reserves.push({def:"",lieu:"",delai:"8"});renderR();save();$("#rsv").lastChild.querySelector("input").focus()});
+
+/* ---------- form state ---------- */
+function getData(){const o={};for(const el of F.elements){if(!el.name)continue;
+  if(el.type==="radio"){if(el.checked)o[el.name]=el.value;else if(!(el.name in o))o[el.name]=""}
+  else if(el.type==="checkbox")o[el.name]=el.checked;else o[el.name]=el.value}
+  o.reserves=reserves.filter(r=>r.def||r.lieu);return o}
+function setData(o){for(const el of F.elements){if(!el.name||!(el.name in o))continue;const v=o[el.name];
+  if(el.type==="radio")el.checked=v===el.value;else if(el.type==="checkbox")el.checked=!!v;else el.value=v??""}}
+function sync(){const o=getData();
+  $("#supW").hidden=o.sup!=="oui";$("#rsvW").hidden=o.rec!=="avec";$("#refW").hidden=o.rec!=="refus";
+  if(o.rec==="avec"&&!reserves.length){reserves.push({def:"",lieu:"",delai:"8"});renderR()}
+  $("#dCli").textContent=[o.nom,o.prenom].filter(Boolean).join(" ")||"Client à saisir";
+  const n=photos.length;$("#dPh").textContent=n+" photo"+(n>1?"s":"");
+  const a=photos.filter(p=>p.kind==="avant").length;$("#phCnt").textContent=a+" avant · "+(n-a)+" après";
+  return o}
+function save(){const o=sync();
+  try{localStorage.setItem(KEY,JSON.stringify(o));const st={};ST.forEach(k=>st[k]=o[k]);localStorage.setItem(KST,JSON.stringify(st))}catch(e){}}
+F.addEventListener("input",save);F.addEventListener("change",save);
+
+/* ---------- photos (IndexedDB pour ne rien perdre si le téléphone recharge la page) ---------- */
+let photos=[],idb=null;
+function openDb(){return new Promise(res=>{try{const r=indexedDB.open("rc",1);r.onupgradeneeded=()=>r.result.createObjectStore("ph",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+function tx(mode){return idb?idb.transaction("ph",mode).objectStore("ph"):null}
+function dbPut(p){try{tx("readwrite")?.put(p)}catch(e){}}
+function dbDel(id){try{tx("readwrite")?.delete(id)}catch(e){}}
+function dbClear(){try{tx("readwrite")?.clear()}catch(e){}}
+function dbAll(){return new Promise(res=>{const s=tx("readonly");if(!s)return res([]);const r=s.getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([])})}
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{res(im);URL.revokeObjectURL(u)};im.onerror=()=>{rej();URL.revokeObjectURL(u)};im.src=u})}
+async function addPhoto(file,kind,fromCam){
+  const im=await loadImg(file),M=1400,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));
+  const w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=document.createElement("canvas");c.width=w;c.height=h;
+  const x=c.getContext("2d");x.drawImage(im,0,0,w,h);
+  const t=fromCam?Date.now():(file.lastModified||Date.now());
+  const lab=(kind==="avant"?"AVANT":"APRÈS")+" · "+stamp(t);
+  const fs=Math.max(16,Math.round(w/38));x.font="bold "+fs+"px sans-serif";const tw=x.measureText(lab).width;
+  x.fillStyle="rgba(15,47,43,.75)";x.fillRect(w-tw-fs*1.2,h-fs*1.9,tw+fs*1.2,fs*1.9);x.fillStyle="#fff";x.fillText(lab,w-tw-fs*.6,h-fs*.6);
+  const p={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),kind,t,w,h,data:c.toDataURL("image/jpeg",.72)};
+  photos.push(p);dbPut(p);renderPh();save()}
+function renderPh(){for(const kind of["avant","apres"]){const box=$("#ph-"+kind);box.innerHTML="";
+  photos.filter(p=>p.kind===kind).forEach(p=>{const f=document.createElement("figure"),im=document.createElement("img"),cap=document.createElement("figcaption"),b=document.createElement("button");
+    im.src=p.data;im.alt="Photo "+kind;cap.textContent=stamp(p.t);b.type="button";b.textContent="×";b.setAttribute("aria-label","Supprimer la photo");
+    b.addEventListener("click",()=>{photos=photos.filter(q=>q!==p);dbDel(p.id);renderPh();save()});f.append(im,cap,b);box.append(f)})}}
+document.querySelectorAll("input[type=file]").forEach(inp=>inp.addEventListener("change",async()=>{
+  const files=[...inp.files];inp.value="";if(!files.length)return;toast("Ajout de "+files.length+" photo"+(files.length>1?"s":"")+"…");
+  for(const f of files){try{await addPhoto(f,inp.dataset.kind,inp.hasAttribute("capture"))}catch(e){toast("Une photo n'a pas pu être lue")}}
+  toast("Photo"+(files.length>1?"s":"")+" ajoutée"+(files.length>1?"s":""))}));
+
+/* ---------- signatures ---------- */
+const pads={};
+function mkPad(id){
+  const c=$("#"+id),ctx=c.getContext("2d");let drawing=false,last=null,dirty=false;
+  function size(){const r=c.getBoundingClientRect();if(!r.width)return;const img=dirty?c.toDataURL():null;c.width=r.width*2;c.height=r.height*2;ctx.scale(2,2);ctx.lineWidth=2.2;ctx.lineCap=ctx.lineJoin="round";ctx.strokeStyle=ctx.fillStyle="#0f2f2b";if(img)load(img)}
+  function load(src){const im=new Image();im.onload=()=>{const r=c.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);ctx.drawImage(im,0,0,r.width,r.height);dirty=true};im.src=src}
+  const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  c.addEventListener("pointerdown",e=>{drawing=true;last=pos(e);c.setPointerCapture(e.pointerId);ctx.beginPath();ctx.arc(last[0],last[1],1.1,0,7);ctx.fill();dirty=true});
+  c.addEventListener("pointermove",e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
+  const end=()=>{if(drawing){drawing=false;try{localStorage.setItem("rc-"+id,c.toDataURL("image/png"))}catch(e){}}};
+  c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+  const ro=new ResizeObserver(size);ro.observe(c);
+  pads[id]={clear(){const r=c.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);dirty=false;try{localStorage.removeItem("rc-"+id)}catch(e){}},get dirty(){return dirty},data:()=>dirty?c.toDataURL("image/png"):null,load}}
+mkPad("sigS");mkPad("sigC");
+document.querySelectorAll("[data-clear]").forEach(b=>b.addEventListener("click",()=>pads[b.dataset.clear].clear()));
+
+/* ---------- PDF ---------- */
+function buildPdf(o){
+  const {jsPDF}=window.jspdf,d=new jsPDF({unit:"mm",format:"a4",compress:true});
+  const T=[31,185,166],INK=[15,47,43],MU=[110,122,120],RED=[196,57,29],W=210,L=12,R=198,hw=(R-L-4)/2;let y;
+  const txt=(s,x,yy,opt)=>d.text(Array.isArray(s)?s:String(s??""),x,yy,opt);
+  const font=(sz,st="normal",c=INK)=>{d.setFont("helvetica",st);d.setFontSize(sz);d.setTextColor(...c)};
+  const box=(x,yy,on,label,bold)=>{d.setDrawColor(...INK);d.setLineWidth(.3);d.rect(x,yy-3,3.6,3.6);if(on){d.setLineWidth(.6);d.line(x+.7,yy-1.3,x+1.5,yy-.1);d.line(x+1.5,yy-.1,x+3,yy-2.4)}font(9,bold?"bold":"normal");txt(label,x+5.2,yy)};
+  const need=h=>{if(y+h>282){foot();d.addPage();y=14}};
+  const band=t=>{need(16);d.setFillColor(...T);d.rect(L,y,R-L,7,"F");font(10.5,"bold",[255,255,255]);txt(t,L+3,y+4.9);y+=11};
+  const field=(x,w,lab,val)=>{font(7,"normal",MU);txt(lab.toUpperCase(),x,y);d.setDrawColor(200,205,203);d.setLineWidth(.25);d.rect(x,y+1,w,7);font(9.5);txt(d.splitTextToSize(String(val||""),w-3)[0]||"",x+1.8,y+5.8)};
+  const para=(lab,val,min=10)=>{font(7,"normal",MU);need(12);txt(lab.toUpperCase(),L,y);y+=4;font(9.5);const ls=d.splitTextToSize(val||"—",R-L-2);
+    for(const l of ls){need(6);txt(l,L+1,y);y+=4.5}y+=Math.max(0,min-ls.length*4.5)+2};
+  const foot=()=>{font(7,"italic",MU);txt("Réception de chantier sous-traitant · Thib'eau dépannage · SIRET 925 290 058 00013 · réf. "+(o.ref||"—"),W/2,290,{align:"center"})};
+  d.setFillColor(...T);d.rect(0,0,W,24,"F");
+  font(17,"bold",INK);txt("Thib'",L,10);const tw=d.getTextWidth("Thib'");font(17,"bold",[255,255,255]);txt("eau",L+tw,10);font(17,"bold",INK);txt(" dépannage",L+tw+d.getTextWidth("eau"),10);
+  font(8.5,"normal",INK);txt("Spécialiste en recherche de fuite — plombier diplômé",L,15.5);txt("Donneur d'ordre",L,19.5);
+  font(15,"bold",[255,255,255]);txt("RÉCEPTION DE CHANTIER",R,10,{align:"right"});font(8.5,"normal",INK);txt("Travaux sous-traités",R,15.5,{align:"right"});
+  y=27;d.setFillColor(242,241,237);d.rect(L,y,R-L,12,"F");
+  const hd=[["Référence",o.ref,36],["Date",fr(o.date),30],["Arrivée",o.hArr,24],["Départ",o.hDep,24],["Fiche établie le",now(),40]];
+  let x=L+3;for(const [l,v,w] of hd){font(7,"normal",MU);txt(l.toUpperCase(),x,y+4);font(10,"bold");txt(v||"",x,y+9.5);x+=w+4}
+  y=43;band("CHANTIER / CLIENT");
+  field(L,hw,"Nom",o.nom);field(L+hw+4,hw,"Prénom",o.prenom);y+=11;
+  field(L,R-L,"Adresse du chantier",[o.adresse,[o.cp,o.ville].filter(Boolean).join(" ")].filter(Boolean).join(", "));y+=11;
+  field(L,hw,"Téléphone",o.tel);field(L+hw+4,hw,"Devis / bon de commande",o.devis);y+=12;
+  band("SOUS-TRAITANT");
+  field(L,hw,"Raison sociale",o.stSoc);field(L+hw+4,hw,"Intervenant",o.stNom);y+=11;
+  field(L,hw,"SIRET",o.stSiret);field(L+hw+4,hw,"Téléphone",o.stTel);y+=11;
+  const ass=(a,n,v)=>[a,n&&("n° "+n),v&&("valable jusqu'au "+fr(v))].filter(Boolean).join(" · ");
+  field(L,hw,"Assurance décennale",ass(o.decAss,o.decNum,o.decVal));field(L+hw+4,hw,"RC professionnelle",ass(o.rcAss||o.decAss,o.rcNum,o.rcVal));y+=12;
+  band("TRAVAUX");
+  para("Travaux prévus",o.prevu,6);para("Travaux réalisés",o.fait,8);para("Matériaux posés",o.mat,4);
+  font(7,"normal",MU);need(8);txt("TRAVAUX SUPPLÉMENTAIRES",L,y);box(L+42,y,o.sup==="non","Aucun");box(L+66,y,o.sup==="oui","Oui");y+=6;
+  if(o.sup==="oui"){para("Description",o.supTxt,4);font(9.5,"bold");need(6);txt("Validés par écrit par : "+(o.supVal||"NON VALIDÉS"),L+1,y);y+=7}
+  band("RÉCEPTION DES TRAVAUX");need(8);
+  box(L,y,o.rec==="sans","Sans réserve",1);box(L+50,y,o.rec==="avec","Avec réserves",1);box(L+100,y,o.rec==="refus","Refusée",1);y+=7;
+  if(o.rec==="avec"){const rs=o.reserves;if(!rs.length){font(9.5);txt("Aucune réserve détaillée",L+1,y);y+=6}
+    rs.forEach((r,i)=>{need(10);font(9.5,"bold");txt((i+1)+".",L+1,y);font(9.5);const ls=d.splitTextToSize((r.def||"")+(r.lieu?" — "+r.lieu:""),R-L-50);txt(ls,L+7,y);
+      font(9,"bold",RED);txt("à lever sous "+(r.delai||"?")+" j",R,y,{align:"right"});y+=ls.length*4.5+2})}
+  if(o.rec==="refus")para("Motif du refus",o.refus,4);
+  const yn=(lab,v,xx)=>{font(9);txt(lab+" :",xx,y);font(9,"bold",v==="non"?RED:INK);txt(v==="oui"?"oui":v==="non"?"non":v==="na"?"sans objet":"—",xx+d.getTextWidth(lab+" : ")+1,y)};
+  need(8);yn("Chantier propre",o.propre,L+1);yn("Déchets évacués",o.dechets,L+60);yn("Remise en eau testée",o.eau,L+118);y+=7;
+  if(o.obs)para("Observations",o.obs,2);
+  band("CONDITIONS ACCEPTÉES PAR LE SOUS-TRAITANT");
+  font(8);CLAUSES.forEach((c,i)=>{const ls=d.splitTextToSize((i+1)+". "+c,R-L-2);need(ls.length*3.6+1);txt(ls,L+1,y);y+=ls.length*3.6+1});
+  y+=1;box(L+1,y+1,o.lu,"Le sous-traitant déclare avoir lu et accepté ces conditions.",1);y+=6;
+  need(52);band("SIGNATURES");const sh=38;
+  d.setDrawColor(200,205,203);d.setLineWidth(.3);d.rect(L,y-3,hw,sh);d.rect(L+hw+4,y-3,hw,sh);
+  font(8.5,"bold");txt("SOUS-TRAITANT — « Lu et approuvé »",L+2,y+1.5);txt("CLIENT — atteste du passage",L+hw+6,y+1.5);
+  font(8,"normal",MU);txt((o.stNom||o.stSoc||"")+" · le "+fr(o.date),L+2,y+5.5);txt((o.cliSig||[o.nom,o.prenom].filter(Boolean).join(" "))+" · le "+fr(o.date),L+hw+6,y+5.5);
+  const sS=pads.sigS.data(),sC=pads.sigC.data();if(sS)d.addImage(sS,"PNG",L+4,y+7,hw-8,sh-11);if(sC)d.addImage(sC,"PNG",L+hw+8,y+7,hw-8,sh-11);
+  y+=sh;font(7.5,"italic",MU);txt("La signature du client atteste du passage de l'entreprise et de l'état des lieux constaté. La réception définitive des travaux sous-traités est prononcée par Thib'eau dépannage après examen de la présente fiche et des photos.",L,y,{maxWidth:R-L});
+  foot();
+  for(const kind of["avant","apres"]){const ps=photos.filter(p=>p.kind===kind);if(!ps.length)continue;
+    d.addPage();y=14;band("PHOTOS "+(kind==="avant"?"AVANT":"APRÈS")+" TRAVAUX ("+ps.length+")");
+    const cw=(R-L-6)/2,ch=78;let col=0;
+    for(const p of ps){if(col===0)need(ch+8);if(col===0&&y===14){band("PHOTOS "+(kind==="avant"?"AVANT":"APRÈS")+" (suite)")}
+      const k=Math.min(cw/p.w,ch/p.h),iw=p.w*k,ih=p.h*k,xx=L+col*(cw+6)+(cw-iw)/2;
+      d.addImage(p.data,"JPEG",xx,y,iw,ih);font(7.5,"normal",MU);txt((kind==="avant"?"Avant":"Après")+" · "+stamp(p.t),L+col*(cw+6),y+ch+4);
+      col++;if(col===2){col=0;y+=ch+8}}
+    foot()}
+  return d}
+
+function check(o){const miss=[];
+  const flag=(name,lab)=>{const el=F[name];if(el&&el.classList)el.classList.add("miss");miss.push(lab)};
+  F.querySelectorAll(".miss").forEach(e=>e.classList.remove("miss"));
+  if(!o.nom)flag("nom","le nom du client");if(!o.stSoc)flag("stSoc","ta raison sociale");if(!o.fait)flag("fait","les travaux réalisés");
+  if(!o.rec)miss.push("la réception (sans réserve / avec réserves / refusée)");if(!o.lu)miss.push("l'acceptation des conditions");
+  if(!pads.sigS.dirty)miss.push("ta signature");return miss}
+function fileName(o){return ("Reception "+(o.ref?o.ref+" ":"")+(o.nom||"client")+(o.prenom?" "+o.prenom:"")+" "+fr(o.date).replace(/\//g,"-")).trim().replace(/[\\/:*?"<>|]/g,"")+".pdf"}
+function dialog(title,text,btns){const dl=$("#dlg");$("#dlgT").textContent=title;$("#dlgP").textContent=text;const b=$("#dlgB");b.innerHTML="";
+  btns.forEach(([lab,cls,fn])=>{const x=document.createElement("button");x.type="button";x.textContent=lab;if(cls)x.className=cls;x.addEventListener("click",()=>{dl.close();fn&&fn()});b.append(x)});
+  if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function send(force){
+  const o=sync();
+  if(!window.jspdf){toast("Le module PDF n'a pas chargé : vérifie le réseau et recharge la page");return}
+  const miss=check(o);
+  if(miss.length&&!force){dialog("Il manque quelque chose","Il manque : "+miss.join(", ")+".",[["Compléter la fiche","tl"],["Envoyer quand même","",()=>send(true)]]);return}
+  toast("Création du PDF…");await new Promise(r=>setTimeout(r,30));
+  let blob;try{blob=buildPdf(o).output("blob")}catch(e){toast("Le PDF n'a pas pu être créé");console.error(e);return}
+  const name=fileName(o),file=new File([blob],name,{type:"application/pdf"});
+  const msg="Réception de chantier "+[o.nom,o.prenom].filter(Boolean).join(" ")+" du "+fr(o.date)+" ("+(o.rec==="sans"?"sans réserve":o.rec==="avec"?"avec réserves":o.rec==="refus"?"refusée":"à préciser")+")";
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:name,text:msg});done(name);return}
+    catch(e){if(e&&e.name==="AbortError"){toast("Envoi annulé");return}}}
+  download(blob,name);
+  dialog("PDF enregistré","Le PDF « "+name+" » est dans tes téléchargements. Envoie-le à Thib'eau dépannage par WhatsApp ou par mail en pièce jointe.",[["J'ai envoyé le PDF","tl",()=>done(name)],["Fermer",""]])}
+function done(name){dialog("Fiche envoyée","Merci ! Garde la fiche ouverte tant que Thib'eau dépannage n'a pas confirmé la réception du PDF.",[["OK","tl"]])}
+$("#bSend").addEventListener("click",()=>send(false));
+$("#bReset").addEventListener("click",()=>dialog("Vider la fiche ?","Les infos du chantier, les photos et les signatures seront effacées. Tes infos d'entreprise et d'assurance restent.",[["Vider la fiche","pri",()=>{reset();toast("Fiche vidée")}],["Annuler",""]]));
+function reset(){const st=getData();F.reset();const keep={};ST.forEach(k=>keep[k]=st[k]);setData(keep);reserves=[];renderR();photos=[];dbClear();renderPh();pads.sigS.clear();pads.sigC.clear();save()}
+
+/* ---------- démarrage ---------- */
+(async()=>{
+  idb=await openDb();
+  let draft=null,st=null;try{draft=JSON.parse(localStorage.getItem(KEY)||"null");st=JSON.parse(localStorage.getItem(KST)||"null")}catch(e){}
+  const raw=(location.hash.slice(1)||location.search.slice(1));const q=new URLSearchParams(raw);const pre={};
+  PRE.forEach(k=>{const v=q.get(k);if(v!=null&&v!=="")pre[k]=v});
+  const fresh=Object.keys(pre).length&&draft&&(draft.ref||"")+"|"+(draft.nom||"")!==(pre.ref||"")+"|"+(pre.nom||"");
+  if(fresh){dbClear();try{localStorage.removeItem("rc-sigS");localStorage.removeItem("rc-sigC")}catch(e){}draft=null}
+  if(draft){setData(draft);reserves=Array.isArray(draft.reserves)?draft.reserves:[];renderR()}
+  if(st)setData(st);
+  if(Object.keys(pre).length){setData(pre);document.querySelectorAll(PRE.map(k=>"[name="+k+"]").join(",")).forEach(el=>{if(el.value)el.classList.add("pre")})}
+  if(!F.date.value){const d=new Date();F.date.value=d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
+  if(!fresh){photos=(await dbAll()).sort((a,b)=>a.t-b.t);renderPh();
+    try{const a=localStorage.getItem("rc-sigS"),b=localStorage.getItem("rc-sigC");if(a)pads.sigS.load(a);if(b)pads.sigC.load(b)}catch(e){}}
+  save();
+})();
+
+}
+</script>
+</body>
+</html>
