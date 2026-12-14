@@ -108,7 +108,7 @@ dialog .bt{display:grid;gap:8px}
   </div>
   <div class="grid g2 mt">
     <label class="f">Téléphone du client<input type="tel" name="tel"></label>
-    <label class="f">Devis / bon de commande<input type="text" name="devis"></label>
+    <label class="f">N° du devis<input type="text" name="devis"></label>
   </div>
 </div></section>
 
@@ -131,7 +131,7 @@ dialog .bt{display:grid;gap:8px}
 </div></section>
 
 <section><h2>Travaux</h2><div class="in">
-  <label class="f">Travaux prévus (commandés par Thib'eau dépannage)<textarea name="prevu" placeholder="Ce qui était prévu au devis ou au bon de commande"></textarea></label>
+  <label class="f">Travaux prévus au devis (commandés par Thib'eau dépannage)<textarea name="prevu" placeholder="Ce qui était prévu au devis ou au bon de commande"></textarea></label>
   <label class="f mt">Travaux réellement réalisés <i>*</i><textarea name="fait" placeholder="Décris précisément ce qui a été fait, où, et comment"></textarea></label>
   <label class="f mt">Matériaux posés (marque, référence, quantité)<textarea name="mat" style="min-height:80px" placeholder="Ex. 2 m de PER Ø16 Comap, 1 raccord à sertir…"></textarea></label>
   <p class="sub">Travaux supplémentaires (non prévus)</p>
@@ -334,14 +334,14 @@ function buildPdf(o){
   y=43;band("CHANTIER / CLIENT");
   field(L,hw,"Nom",o.nom);field(L+hw+4,hw,"Prénom",o.prenom);y+=11;
   field(L,R-L,"Adresse du chantier",[o.adresse,[o.cp,o.ville].filter(Boolean).join(" ")].filter(Boolean).join(", "));y+=11;
-  field(L,hw,"Téléphone",o.tel);field(L+hw+4,hw,"Devis / bon de commande",o.devis);y+=12;
+  field(L,hw,"Téléphone",o.tel);field(L+hw+4,hw,"N° du devis",o.devis);y+=12;
   band("SOUS-TRAITANT");
   field(L,hw,"Raison sociale",o.stSoc);field(L+hw+4,hw,"Intervenant",o.stNom);y+=11;
   field(L,hw,"SIRET",o.stSiret);field(L+hw+4,hw,"Téléphone",o.stTel);y+=11;
   const ass=(a,n,v)=>[a,n&&("n° "+n),v&&("valable jusqu'au "+fr(v))].filter(Boolean).join(" · ");
   field(L,hw,"Assurance décennale",ass(o.decAss,o.decNum,o.decVal));field(L+hw+4,hw,"RC professionnelle",ass(o.rcAss||o.decAss,o.rcNum,o.rcVal));y+=12;
   band("TRAVAUX");
-  para("Travaux prévus",o.prevu,6);para("Travaux réalisés",o.fait,8);para("Matériaux posés",o.mat,4);
+  para("Travaux prévus au devis",o.prevu,6);para("Travaux réalisés",o.fait,8);para("Matériaux posés",o.mat,4);
   font(7,"normal",MU);need(8);txt("TRAVAUX SUPPLÉMENTAIRES",L,y);box(L+42,y,o.sup==="non","Aucun");box(L+66,y,o.sup==="oui","Oui");y+=6;
   if(o.sup==="oui"){para("Description",o.supTxt,4);font(9.5,"bold");need(6);txt("Validés par écrit par : "+(o.supVal||"NON VALIDÉS"),L+1,y);y+=7}
   band("RÉCEPTION DES TRAVAUX");need(8);
