@@ -86,7 +86,7 @@ dialog .bt{display:grid;gap:8px}
   <div class="t2">RÉCEPTION DE CHANTIER<br><span>Travaux sous-traités</span></div>
 </div></header>
 <main>
-<p class="intro">Remplis la fiche sur place, prends les photos <b>avant</b> et <b>après</b>, fais signer le client puis appuie sur <b>Envoyer la fiche</b> : le PDF part par WhatsApp ou par mail. Le nom de ton entreprise est mémorisé sur ton téléphone pour la prochaine fois.</p>
+<p class="intro">Remplis la fiche sur place, prends les photos <b>avant</b> et <b>après</b>, fais signer le client puis appuie sur <b>Envoyer la fiche</b> : le PDF part par WhatsApp ou par mail. À envoyer dans les 24 heures qui suivent le chantier (art. 3.2 du contrat). Le nom de ton entreprise est mémorisé sur ton téléphone pour la prochaine fois.</p>
 
 <form id="F" autocomplete="off">
 <section><h2>Chantier <small>· pré-rempli par Thib'eau dépannage</small></h2><div class="in">
@@ -108,7 +108,7 @@ dialog .bt{display:grid;gap:8px}
   </div>
   <div class="grid g2 mt">
     <label class="f">Téléphone du client<input type="tel" name="tel"></label>
-    <label class="f">N° du devis<input type="text" name="devis"></label>
+    <label class="f">N° du devis / ordre de mission<input type="text" name="devis"></label>
   </div>
 </div></section>
 
@@ -130,8 +130,8 @@ dialog .bt{display:grid;gap:8px}
   </div>
   <div id="supW" hidden>
     <label class="f mt">Description des travaux supplémentaires<textarea name="supTxt" style="min-height:80px"></textarea></label>
-    <label class="f mt">Validés par écrit par (nom, date, moyen : SMS, mail…)<input type="text" name="supVal" placeholder="Ex. Thibaud, SMS du 16/12 à 10 h 20"></label>
-    <p class="cnt">Sans validation écrite de Thib'eau dépannage, les travaux supplémentaires ne seront ni dus ni payés.</p>
+    <label class="f mt">Accord écrit de Thib'eau dépannage (qui, date, e-mail ou devis signé)<input type="text" name="supVal" placeholder="Ex. accord de Thibaud par e-mail du 16/12"></label>
+    <p class="cnt">Sans accord écrit préalable de Thib'eau dépannage, les travaux supplémentaires ne sont pas dus (art. 3.1 du contrat). Un accord oral ou par SMS ne suffit pas.</p>
   </div>
 </div></section>
 
@@ -174,7 +174,8 @@ dialog .bt{display:grid;gap:8px}
     <label class="ck"><input type="radio" name="eau" value="oui">Oui</label>
     <label class="ck"><input type="radio" name="eau" value="non">Non</label>
     <label class="ck"><input type="radio" name="eau" value="na">Sans objet</label></div>
-  <label class="f mt">Observations<textarea name="obs" style="min-height:80px" placeholder="Remarques du sous-traitant ou du client"></textarea></label>
+  <label class="f mt">Demandes du client à transmettre à Thib'eau dépannage<textarea name="dem" style="min-height:70px" placeholder="Autres travaux demandés, questions, réclamations… (ne rien chiffrer au client)"></textarea></label>
+  <label class="f mt">Observations<textarea name="obs" style="min-height:80px" placeholder="Remarques techniques. Ne rien écrire sur l'origine du sinistre ni sur les responsabilités (art. 3.3 du contrat)."></textarea></label>
 </div></section>
 
 <section><h2>Conditions</h2><div class="in">
@@ -208,14 +209,10 @@ dialog .bt{display:grid;gap:8px}
 <script>
 {
 const CLAUSES=[
- "Le sous-traitant reste seul responsable de la bonne exécution de ses travaux, du respect des règles de l'art et des dommages causés au client, au bâtiment ou aux tiers pendant son intervention.",
- "Le sous-traitant certifie être à jour de ses assurances responsabilité civile professionnelle et décennale couvrant les travaux réalisés, et s'engage à en fournir les attestations sur demande.",
+ "Cette intervention est réalisée dans le cadre du contrat-cadre de sous-traitance signé entre Thib'eau Dépannage et le sous-traitant. Ses conditions s'appliquent sans changement, notamment la qualité d'exécution et la reprise des travaux non conformes (art. 3), la responsabilité et les assurances (art. 6), la confidentialité (art. 9) et la non-sollicitation (art. 10).",
  "La signature de cette fiche ne vaut pas renonciation aux recours pour les vices cachés ou les désordres apparus après l'intervention.",
- "Les réserves doivent être levées dans le délai indiqué pour chacune. À défaut, Thib'eau dépannage pourra les faire reprendre par une autre entreprise aux frais du sous-traitant, après simple mise en demeure restée sans effet.",
- "Le paiement du sous-traitant est conditionné à la remise de cette fiche signée et à la levée des réserves. Une retenue de garantie de 5 % peut être appliquée jusqu'à la levée complète des réserves.",
- "Aucun travail supplémentaire n'est dû sans accord écrit préalable de Thib'eau dépannage.",
- "Le sous-traitant s'interdit de facturer ou de proposer directement ses services au client de Thib'eau dépannage pour ce chantier.",
- "La réception définitive des travaux est prononcée par Thib'eau dépannage après examen de la présente fiche et des photos."
+ "Chaque réserve est levée dans le délai indiqué sur cette fiche, ou à défaut dans le délai prévu à l'article 3.3 du contrat.",
+ "La réception définitive des travaux est prononcée par Thib'eau Dépannage après examen de la présente fiche et des photos."
 ];
 const PRE=["ref","nom","prenom","adresse","cp","ville","tel","date","hArr","devis","prevu"];
 const ST=["stSoc","stNom"];
@@ -323,14 +320,14 @@ function buildPdf(o){
   y=43;band("CHANTIER / CLIENT");
   field(L,hw,"Nom",o.nom);field(L+hw+4,hw,"Prénom",o.prenom);y+=11;
   field(L,R-L,"Adresse du chantier",[o.adresse,[o.cp,o.ville].filter(Boolean).join(" ")].filter(Boolean).join(", "));y+=11;
-  field(L,hw,"Téléphone",o.tel);field(L+hw+4,hw,"N° du devis",o.devis);y+=12;
+  field(L,hw,"Téléphone",o.tel);field(L+hw+4,hw,"Devis / ordre de mission",o.devis);y+=12;
   band("SOUS-TRAITANT");
   field(L,hw,"Raison sociale",o.stSoc);field(L+hw+4,hw,"Intervenant",o.stNom);y+=11;
   y+=1;
   band("TRAVAUX");
   para("Travaux prévus au devis",o.prevu,6);para("Travaux réalisés",o.fait,8);para("Matériaux posés",o.mat,4);
   font(7,"normal",MU);need(8);txt("TRAVAUX SUPPLÉMENTAIRES",L,y);box(L+42,y,o.sup==="non","Aucun");box(L+66,y,o.sup==="oui","Oui");y+=6;
-  if(o.sup==="oui"){para("Description",o.supTxt,4);font(9.5,"bold");need(6);txt("Validés par écrit par : "+(o.supVal||"NON VALIDÉS"),L+1,y);y+=7}
+  if(o.sup==="oui"){para("Description",o.supTxt,4);font(9.5,"bold");need(6);txt("Accord écrit : "+(o.supVal||"AUCUN ACCORD ÉCRIT"),L+1,y);y+=7}
   band("RÉCEPTION DES TRAVAUX");need(8);
   box(L,y,o.rec==="sans","Sans réserve",1);box(L+50,y,o.rec==="avec","Avec réserves",1);box(L+100,y,o.rec==="refus","Refusée",1);y+=7;
   if(o.rec==="avec"){const rs=o.reserves;if(!rs.length){font(9.5);txt("Aucune réserve détaillée",L+1,y);y+=6}
@@ -339,6 +336,7 @@ function buildPdf(o){
   if(o.rec==="refus")para("Motif du refus",o.refus,4);
   const yn=(lab,v,xx)=>{font(9);txt(lab+" :",xx,y);font(9,"bold",v==="non"?RED:INK);txt(v==="oui"?"oui":v==="non"?"non":v==="na"?"sans objet":"—",xx+d.getTextWidth(lab+" : ")+1,y)};
   need(8);yn("Chantier propre",o.propre,L+1);yn("Déchets évacués",o.dechets,L+60);yn("Remise en eau testée",o.eau,L+118);y+=7;
+  if(o.dem)para("Demandes du client à transmettre",o.dem,2);
   if(o.obs)para("Observations",o.obs,2);
   band("CONDITIONS ACCEPTÉES PAR LE SOUS-TRAITANT");
   font(8);CLAUSES.forEach((c,i)=>{const ls=d.splitTextToSize((i+1)+". "+c,R-L-2);need(ls.length*3.6+1);txt(ls,L+1,y);y+=ls.length*3.6+1});
@@ -385,7 +383,7 @@ async function send(force){
     catch(e){if(e&&e.name==="AbortError"){toast("Envoi annulé");return}}}
   download(blob,name);
   dialog("PDF enregistré","Le PDF « "+name+" » est dans tes téléchargements. Envoie-le à Thib'eau dépannage par WhatsApp ou par mail en pièce jointe.",[["J'ai envoyé le PDF","tl",()=>done(name)],["Fermer",""]])}
-function done(name){dialog("Fiche envoyée","Merci ! Garde la fiche ouverte tant que Thib'eau dépannage n'a pas confirmé la réception du PDF.",[["OK","tl"]])}
+function done(name){dialog("Fiche envoyée","Merci ! Dès que Thib'eau dépannage a bien reçu le PDF, efface la fiche et les photos de ton téléphone (art. 8 du contrat).",[["Effacer la fiche maintenant","tl",()=>{reset();toast("Fiche et photos effacées")}],["Plus tard",""]])}
 $("#bSend").addEventListener("click",()=>send(false));
 $("#bReset").addEventListener("click",()=>dialog("Vider la fiche ?","Les infos du chantier, les photos et les signatures seront effacées. Le nom de ton entreprise reste.",[["Vider la fiche","pri",()=>{reset();toast("Fiche vidée")}],["Annuler",""]]));
 let PREV={};
