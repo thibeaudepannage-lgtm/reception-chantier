@@ -86,7 +86,7 @@ dialog .bt{display:grid;gap:8px}
   <div class="t2">RÉCEPTION DE CHANTIER<br><span>Travaux sous-traités</span></div>
 </div></header>
 <main>
-<p class="intro">Remplis la fiche sur place, prends les photos <b>avant</b> et <b>après</b>, fais signer le client puis appuie sur <b>Envoyer la fiche</b> : le PDF part par WhatsApp ou par mail. Tes infos d'entreprise sont mémorisées sur ton téléphone pour la prochaine fois.</p>
+<p class="intro">Remplis la fiche sur place, prends les photos <b>avant</b> et <b>après</b>, fais signer le client puis appuie sur <b>Envoyer la fiche</b> : le PDF part par WhatsApp ou par mail. Le nom de ton entreprise est mémorisé sur ton téléphone pour la prochaine fois.</p>
 
 <form id="F" autocomplete="off">
 <section><h2>Chantier <small>· pré-rempli par Thib'eau dépannage</small></h2><div class="in">
@@ -116,17 +116,6 @@ dialog .bt{display:grid;gap:8px}
   <div class="grid g2">
     <label class="f">Raison sociale <i>*</i><input type="text" name="stSoc"></label>
     <label class="f">Nom de l'intervenant<input type="text" name="stNom"></label>
-    <label class="f">SIRET<input type="text" name="stSiret" inputmode="numeric"></label>
-    <label class="f">Téléphone<input type="tel" name="stTel"></label>
-  </div>
-  <p class="sub">Assurances</p>
-  <div class="grid g2">
-    <label class="f">Assureur décennale<input type="text" name="decAss"></label>
-    <label class="f">N° de police décennale<input type="text" name="decNum"></label>
-    <label class="f">Valable jusqu'au<input type="date" name="decVal"></label>
-    <label class="f">Assureur RC pro (si différent)<input type="text" name="rcAss"></label>
-    <label class="f">N° de police RC pro<input type="text" name="rcNum"></label>
-    <label class="f">Valable jusqu'au<input type="date" name="rcVal"></label>
   </div>
 </div></section>
 
@@ -229,7 +218,7 @@ const CLAUSES=[
  "La réception définitive des travaux est prononcée par Thib'eau dépannage après examen de la présente fiche et des photos."
 ];
 const PRE=["ref","nom","prenom","adresse","cp","ville","tel","date","hArr","devis","prevu"];
-const ST=["stSoc","stNom","stSiret","stTel","decAss","decNum","decVal","rcAss","rcNum","rcVal"];
+const ST=["stSoc","stNom"];
 const KEY="rc-draft",KST="rc-st";
 const $=s=>document.querySelector(s),F=$("#F");
 const pad2=n=>String(n).padStart(2,"0");
@@ -337,9 +326,7 @@ function buildPdf(o){
   field(L,hw,"Téléphone",o.tel);field(L+hw+4,hw,"N° du devis",o.devis);y+=12;
   band("SOUS-TRAITANT");
   field(L,hw,"Raison sociale",o.stSoc);field(L+hw+4,hw,"Intervenant",o.stNom);y+=11;
-  field(L,hw,"SIRET",o.stSiret);field(L+hw+4,hw,"Téléphone",o.stTel);y+=11;
-  const ass=(a,n,v)=>[a,n&&("n° "+n),v&&("valable jusqu'au "+fr(v))].filter(Boolean).join(" · ");
-  field(L,hw,"Assurance décennale",ass(o.decAss,o.decNum,o.decVal));field(L+hw+4,hw,"RC professionnelle",ass(o.rcAss||o.decAss,o.rcNum,o.rcVal));y+=12;
+  y+=1;
   band("TRAVAUX");
   para("Travaux prévus au devis",o.prevu,6);para("Travaux réalisés",o.fait,8);para("Matériaux posés",o.mat,4);
   font(7,"normal",MU);need(8);txt("TRAVAUX SUPPLÉMENTAIRES",L,y);box(L+42,y,o.sup==="non","Aucun");box(L+66,y,o.sup==="oui","Oui");y+=6;
@@ -400,7 +387,7 @@ async function send(force){
   dialog("PDF enregistré","Le PDF « "+name+" » est dans tes téléchargements. Envoie-le à Thib'eau dépannage par WhatsApp ou par mail en pièce jointe.",[["J'ai envoyé le PDF","tl",()=>done(name)],["Fermer",""]])}
 function done(name){dialog("Fiche envoyée","Merci ! Garde la fiche ouverte tant que Thib'eau dépannage n'a pas confirmé la réception du PDF.",[["OK","tl"]])}
 $("#bSend").addEventListener("click",()=>send(false));
-$("#bReset").addEventListener("click",()=>dialog("Vider la fiche ?","Les infos du chantier, les photos et les signatures seront effacées. Tes infos d'entreprise et d'assurance restent.",[["Vider la fiche","pri",()=>{reset();toast("Fiche vidée")}],["Annuler",""]]));
+$("#bReset").addEventListener("click",()=>dialog("Vider la fiche ?","Les infos du chantier, les photos et les signatures seront effacées. Le nom de ton entreprise reste.",[["Vider la fiche","pri",()=>{reset();toast("Fiche vidée")}],["Annuler",""]]));
 let PREV={};
 function lockPre(pre){PREV=pre;if(!Object.keys(pre).length)return;setData(pre);
   for(const k in pre){const el=F[k];if(el&&el.value){el.readOnly=true;el.classList.add("pre");el.title="Rempli par Thib'eau dépannage";if(el.type==="date"||el.type==="time")el.addEventListener("keydown",e=>e.preventDefault())}}
