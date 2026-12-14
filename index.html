@@ -32,7 +32,7 @@ label.f i{font-style:normal;color:var(--warn)}
 input[type=text],input[type=tel],input[type=date],input[type=time],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 10px;margin-top:3px;min-height:44px}
 textarea{min-height:100px;resize:vertical;line-height:1.45}
 input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-.pre{background:var(--chip)}
+.pre{background:var(--chip);color:var(--tealD);pointer-events:none}
 .sub{font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 6px}.sub:first-child{margin-top:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .ck{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;user-select:none;background:var(--card);flex:1 1 200px}
@@ -90,6 +90,7 @@ dialog .bt{display:grid;gap:8px}
 
 <form id="F" autocomplete="off">
 <section><h2>Chantier <small>· pré-rempli par Thib'eau dépannage</small></h2><div class="in">
+  <p class="cnt" id="lockMsg" hidden style="margin:0 0 12px">Les champs en vert sont remplis par Thib'eau dépannage et ne peuvent pas être modifiés.</p>
   <div class="grid">
     <label class="f">Référence<input type="text" name="ref"></label>
     <label class="f">Date d'intervention<input type="date" name="date"></label>
@@ -400,7 +401,11 @@ async function send(force){
 function done(name){dialog("Fiche envoyée","Merci ! Garde la fiche ouverte tant que Thib'eau dépannage n'a pas confirmé la réception du PDF.",[["OK","tl"]])}
 $("#bSend").addEventListener("click",()=>send(false));
 $("#bReset").addEventListener("click",()=>dialog("Vider la fiche ?","Les infos du chantier, les photos et les signatures seront effacées. Tes infos d'entreprise et d'assurance restent.",[["Vider la fiche","pri",()=>{reset();toast("Fiche vidée")}],["Annuler",""]]));
-function reset(){const st=getData();F.reset();const keep={};ST.forEach(k=>keep[k]=st[k]);setData(keep);reserves=[];renderR();photos=[];dbClear();renderPh();pads.sigS.clear();pads.sigC.clear();save()}
+let PREV={};
+function lockPre(pre){PREV=pre;if(!Object.keys(pre).length)return;setData(pre);
+  for(const k in pre){const el=F[k];if(el&&el.value){el.readOnly=true;el.classList.add("pre");el.title="Rempli par Thib'eau dépannage";if(el.type==="date"||el.type==="time")el.addEventListener("keydown",e=>e.preventDefault())}}
+  $("#lockMsg").hidden=false}
+function reset(){const st=getData();F.reset();const keep={};ST.forEach(k=>keep[k]=st[k]);setData(keep);lockPre(PREV);reserves=[];renderR();photos=[];dbClear();renderPh();pads.sigS.clear();pads.sigC.clear();save()}
 
 /* ---------- démarrage ---------- */
 (async()=>{
@@ -412,7 +417,7 @@ function reset(){const st=getData();F.reset();const keep={};ST.forEach(k=>keep[k
   if(fresh){dbClear();try{localStorage.removeItem("rc-sigS");localStorage.removeItem("rc-sigC")}catch(e){}draft=null}
   if(draft){setData(draft);reserves=Array.isArray(draft.reserves)?draft.reserves:[];renderR()}
   if(st)setData(st);
-  if(Object.keys(pre).length){setData(pre);document.querySelectorAll(PRE.map(k=>"[name="+k+"]").join(",")).forEach(el=>{if(el.value)el.classList.add("pre")})}
+  lockPre(pre);
   if(!F.date.value){const d=new Date();F.date.value=d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
   if(!fresh){photos=(await dbAll()).sort((a,b)=>a.t-b.t);renderPh();
     try{const a=localStorage.getItem("rc-sigS"),b=localStorage.getItem("rc-sigC");if(a)pads.sigS.load(a);if(b)pads.sigC.load(b)}catch(e){}}
